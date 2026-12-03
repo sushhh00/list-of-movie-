@@ -1,0 +1,10 @@
+{% extends 'base.twig' %}
+{% block content %}
+<h2>Edit movie</h2><p>{{ error }}</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Name <input name="name" maxlength="100" required value="{{ movie.Movie_name }}"></label>
+<label>Genre <input name="genre" maxlength="20" required value="{{ movie.Genre }}"></label>
+<label>Price <input name="price" type="number" min="0" step="0.01" required value="{{ movie.Price }}"></label>
+<label>Released <input name="released" type="date" required value="{{ attribute(movie, 'Date of release') }}"></label>
+<button>Save changes</button></form><a href="index.php">Cancel</a>
+{% endblock %}
